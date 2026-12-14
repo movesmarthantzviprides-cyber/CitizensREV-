@@ -6,128 +6,62 @@
 <title>CitizensREV Nigeria</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4;color:#111}
-header{background:#0A2356;color:#fff;padding:22px 16px;text-align:center}
-header img{width:130px;height:130px;border-radius:50%;background:#fff;padding:4px;object-fit:cover}
-header h1{margin:12px 0 0;font-size:28px}
-header p{margin:6px 0}
-.card{background:#fff;margin:12px;padding:16px;border-radius:12px}
-label{font-weight:bold;display:block;margin-top:16px}
-select,input{width:100%;padding:14px;font-size:16px;margin-top:6px;border:1px solid #ccc;border-radius:8px;background:#fff}
-.status{display:flex;gap:8px;margin-top:8px}
-.status button{flex:1;padding:14px;border:2px solid #0A2356;background:#fff;border-radius:10px;font-weight:bold}
-.status button.active{background:#0A2356;color:#fff}
-.upload{border:2px dashed #0A2356;padding:14px;text-align:center;border-radius:10px;margin-top:10px;background:#f0f4ff}
-.upload input{border:0;padding:8px 0 0}
-.big{background:#25D366;color:#fff;border:0;width:100%;padding:18px;font-size:20px;border-radius:12px;margin-top:18px;font-weight:bold}
-.center{text-align:center}
-small{color:#555}
-.footer{text-align:center;padding:0 16px 20px;color:#555;font-size:13px}
+body{font-family:Arial,sans-serif;margin:0;background:#0A2356;color:#fff;text-align:center}
+.hero{background:linear-gradient(180deg,#0A2356 0%,#0A6C2E 70%,#F2C230 100%);padding:28px 16px 36px}
+.hero img{width:170px;height:170px;border-radius:50%;background:#fff;padding:6px;object-fit:cover;border:5px solid #F2C230;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.hero h1{font-size:34px;margin:16px 0 4px}
+.hero h2{font-size:18px;margin:0;color:#F2C230}
+.hero p{margin:8px 0;font-size:16px}
+.badge{display:inline-block;background:#fff;color:#0A2356;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:10px}
+.cards{display:flex;gap:10px;padding:14px}
+.card{flex:1;background:#fff;color:#111;border-radius:14px;padding:14px 8px}
+.card b{font-size:28px;display:block}
+.card span{font-size:13px}
+.enter{display:block;background:#25D366;color:#fff;text-decoration:none;font-size:22px;font-weight:bold;padding:20px;margin:10px 16px 6px;border-radius:14px}
+.small{color:#fff;opacity:.9;font-size:13px;padding:0 16px 8px}
+.white{background:#fff;color:#111;padding:18px 16px;text-align:left}
+.white h3{margin:0 0 10px;color:#0A2356;text-align:center}
+.mission{max-width:480px;margin:0 auto}
+.mission div{background:#f4f4f4;padding:13px;border-radius:10px;margin:8px 0;font-size:15px;line-height:1.4}
+.irev{background:#0A2356;color:#fff;padding:14px;border-radius:12px;text-align:center;font-size:17px;line-height:1.5;margin:12px 0}
+.irev b{color:#F2C230}
+.footer{padding:16px;font-size:13px;opacity:.9;text-align:center}
 </style>
 </head>
 <body>
-
-<header>
+<div class="hero">
 <img src="hia-logo.jpg" alt="HIA Logo">
 <h1>CitizensREV NIGERIA</h1>
-<p>Pilot: Rivers State</p>
+<h2>Pilot: Rivers State</h2>
 <p><b>One PU. One Folio. One Truth.</b></p>
-<p style="font-size:13px;opacity:.9">Powered by HIA — Hantz International Resultz Analyticz</p>
-</header>
-
-<div class="card">
-<h2 style="margin:0">Submit Your Folio</h2>
-<p style="margin:6px 0;color:#555">No login. Fills WhatsApp for you. 1 minute.</p>
-
-<label>1. State</label>
-<select id="state"><option>Rivers State</option></select>
-
-<label>LGA</label>
-<select id="lga">
-<option value="">Select LGA</option>
-<option>Abua/Odual</option><option>Ahoada East</option><option>Ahoada West</option>
-<option>Akuku-Toru</option><option>Andoni</option><option>Asari-Toru</option>
-<option>Bonny</option><option>Degema</option><option>Eleme</option>
-<option>Emohua</option><option>Etche</option><option>Gokana</option>
-<option>Ikwerre</option><option>Khana</option><option>Obio/Akpor</option>
-<option>Ogba/Egbema/Ndoni</option><option>Ogu/Bolo</option><option>Okrika</option>
-<option>Omuma</option><option>Opobo/Nkoro</option><option>Oyigbo</option>
-<option>Port Harcourt</option><option>Tai</option>
-</select>
-
-<label>Ward</label>
-<select id="ward">
-<option value="">Select Ward</option>
-<option>Ward 1</option><option>Ward 2</option><option>Ward 3</option>
-<option>Ward 4</option><option>Ward 5</option><option>Ward 6</option>
-<option>Ward 7</option><option>Ward 8</option><option>Ward 9</option>
-<option>Ward 10</option><option>Ward 11</option><option>Ward 12</option>
-<option>Ward 13</option><option>Ward 14</option><option>Ward 15</option>
-<option>Ward 16</option><option>Ward 17</option>
-</select>
-
-<label>Unit</label>
-<select id="unit">
-<option value="">Select Unit</option>
-<option>Tobin Hall I</option><option>Tobin Hall II</option><option>Other</option>
-</select>
-
-<label>2. Name</label>
-<input id="name" placeholder="Full Name">
-<label>VIN</label>
-<input id="vin" placeholder="Your VIN e.g. 90F5...">
-
-<label>3. Status — Tap One</label>
-<div class="status">
-<button type="button" onclick="sel(this)">Citizen</button>
-<button type="button" onclick="sel(this)">Party Agent</button>
-<button type="button" onclick="sel(this)">Observer</button>
+<div class="badge">🗳️ ONE STOP VOTESCOUNT SOLUTION CLINIC</div>
+<p>Your vote deserves proof.<br>Your PU deserves a Folio.</p>
 </div>
-
-<label>4. Upload — Take Photos Now, Attach in WhatsApp</label>
-<div class="upload">📸 <b>Accreditation Info</b><br><small>Take photo now</small><br><input type="file" id="f1" accept="image/*"></div>
-<div class="upload">📄 <b>PU Result Sheet</b><br><small>Photo of EC8A</small><br><input type="file" id="f2" accept="image/*"></div>
-<div class="upload">🎥 <b>Important 30s Video</b><br><small>Only if something happens</small><br><input type="file" id="f3" accept="video/*"></div>
-
-<button class="big" onclick="submitFolio()">SUBMIT FOLIO VIA WHATSAPP ✅</button>
-<p class="center"><small>After you tap, WhatsApp will open to +234 808 552 6104. Attach your 3 files there and press Send.</small></p>
+<div class="cards">
+<div class="card"><b>🗳️</b><span>6,866 PUs<br>Rivers</span></div>
+<div class="card"><b>📸</b><span>3 Eyes<br>Proof</span></div>
+<div class="card"><b>✅</b><span>1 Folio<br>1 Truth</span></div>
 </div>
-
-<div class="footer"><b>CitizensREV Nigeria</b> • Pilot: Rivers State<br>HIA — Hantz International Resultz Analyticz</div>
-
-<script>
-let chosenStatus = "";
-function sel(b){
-  document.querySelectorAll('.status button').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active'); chosenStatus = b.innerText;
-}
-function submitFolio(){
-  let lga = document.getElementById('lga').value;
-  let ward = document.getElementById('ward').value;
-  let unit = document.getElementById('unit').value;
-  let name = document.getElementById('name').value.trim();
-  let vin = document.getElementById('vin').value.trim();
-  if(!lga || !ward || !unit || !name || !vin || !chosenStatus){
-    alert("Please complete: LGA, Ward, Unit, Name, VIN and Status"); return;
-  }
-  let has1 = document.getElementById('f1').files.length ? "Yes ✅" : "No";
-  let has2 = document.getElementById('f2').files.length ? "Yes ✅" : "No";
-  let has3 = document.getElementById('f3').files.length ? "Yes ✅" : "No";
-  let MY_NUMBER = "2348085526104";
-  let msg = "🗳️ CITIZENSREV FOLIO\n\n" +
-    "State: Rivers State\n" +
-    "LGA: " + lga + "\n" +
-    "Ward: " + ward + "\n" +
-    "Unit: " + unit + "\n\n" +
-    "Name: " + name + "\n" +
-    "VIN: " + vin + "\n" +
-    "Status: " + chosenStatus + "\n\n" +
-    "📸 Accreditation: " + has1 + "\n" +
-    "📄 Result Sheet: " + has2 + "\n" +
-    "🎥 Video: " + has3 + "\n\n" +
-    "I will attach the files now.";
-  window.open("https://wa.me/" + MY_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
-}
-</script>
+<a class="enter" href="clinic.html">ENTER VotesCount CLINIC 🟢 →</a>
+<p class="small">Tap to submit your Folio — Name, VIN, Status + 3 Uploads. 1 minute. No login.</p>
+<div class="white">
+<h3>What Is CitizensREV?</h3>
+<div class="mission">
+<div><b>⭐ One Stop VOTESCOUNT SOLUTION CLINIC</b><br>One place for every Nigerian to prove their PU result.</div>
+<div class="irev"><b>INEC has iREV.</b><br><b>Nigerians have CitizensREV.</b><br>All working towards a credible votes count.</div>
+<div><b>🗳️ One Man, One Vote</b><br>Every valid vote must count. No vote left behind.</div>
+<div><b>✅ All Valid Votes Must Count</b><br>If you voted, your vote must be counted and seen.</div>
+<div><b>📊 All Valid AND Invalid Votes Must Be Captured & Accounted For</b><br>No missing numbers. Every ballot accounted for.</div>
+<div><b>📸 All Accreditation Must Count & Be Captured</b><br>If you were accredited, it must be recorded. No accreditation, no hidden votes.</div>
+</div>
+<h3 style="margin-top:18px">How It Works — 3 Steps</h3>
+<div class="mission">
+<div><b>1. WHERE</b><br>State → LGA → Ward → Unit</div>
+<div><b>2. WHO</b><br>Name + VIN + Citizen / Party Agent / Observer</div>
+<div><b>3. PROOF</b><br>📸 Accreditation • 📄 Result Sheet • 🎥 30s Video</div>
+</div>
+<p style="text-align:center"><b>Then SUBMIT via WhatsApp to HIA</b><br>+234 808 552 6104</p>
+</div>
+<div class="footer"><b>CitizensREV Nigeria</b> • VotesCount CLINIC<br>Powered by HIA — Hantz International Resultz Analyticz</div>
 </body>
 </html>
