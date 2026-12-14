@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CitizensREV - One Stop Votescount Solution Clinic</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0f3d1e;color:#fff}
+a{color:#ffd700}.wrap{max-width:720px;margin:auto;padding:14px}
+.hero{text-align:center;padding:28px 12px;background:linear-gradient(180deg,#0a2e16,#0f3d1e);border-bottom:3px solid #ffd700}
+.logo{width:92px;height:92px;border-radius:50%;background:#fff;color:#0f3d1e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:32px;margin:0 auto 10px;border:4px solid #ffd700}
+h1{margin:6px 0;font-size:26px}h2{margin:4px 0;color:#ffd700;font-size:15px}
+.badge{display:inline-block;background:#ffd700;color:#000;padding:6px 12px;border-radius:20px;font-weight:800;margin:6px 2px;font-size:13px}
+.card{background:#fff;color:#111;border-radius:14px;padding:16px;margin:14px 0}
+.card h3{margin:0 0 8px;color:#0f3d1e}.card h3 span{color:#c00}
+input,select,button{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin:6px 0;font-size:16px}
+button{background:#0f3d1e;color:#fff;font-weight:800;border:none;cursor:pointer}
+button.gold{background:#ffd700;color:#000}.row{display:flex;gap:8px}.row>*{flex:1}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.kpi div{background:#0f3d1e;color:#fff;border-radius:10px;padding:12px}.kpi b{font-size:22px;display:block}
+.folio{background:#fff8dc;border:2px dashed #0f3d1e;padding:12px;border-radius:10px;font-family:monospace;font-weight:700;color:#0f3d1e}
+.small{font-size:13px;color:#555}.diff{background:#ffecec;border:2px solid #c00;padding:12px;border-radius:10px;font-weight:800;color:#c00;text-align:center}
+.match{background:#e6ffe6;border:2px solid #0a7a2e;padding:12px;border-radius:10px;font-weight:800;color:#0a7a2e;text-align:center}
+footer{text-align:center;padding:20px;font-size:12px;color:#ffd700}
+</style></head><body>
+<div class="hero"><div class="logo">HIA</div>
+<div style="letter-spacing:3px;font-size:12px">HIA PRESENTS</div>
+<h1>🇳🇬 CitizensREV 🇳🇬</h1><h2>ONE STOP VOTESCOUNT SOLUTION CLINIC</h2>
+<p>One PU. One Folio. One Truth.</p>
+<div><span class="badge">6,866 PUs Rivers</span><span class="badge">2,099 Phase 1 LIVE</span><span class="badge">3 Eyes = Proof</span></div>
+<button class="gold" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">ENTER CLINIC →</button>
+<p class="small" style="color:#fff">HANTZ INTERNATIONAL RESULTZ ANALYTICZ • Always photograph ORIGINAL signed EC8A</p></div>
+<div class="wrap" id="app">
+<div class="card"><h3>📊 Rivers State — Folio Dashboard</h3>
+<div class="kpi"><div><b>6,866</b>Total PUs</div><div><b>2,099</b>Phase 1 Live</div><div><b id="filled">0</b>Folios Filled</div></div>
+<p class="small">PHALGA: 958 • Obio/Akpor: 1,141 • Emohua: 321 • Etche: 271 • Ikwerre: 308 • Ogu/Bolo: 141 • Okrika: 170 • Omuma: 167 • Other 15 LGAs: 3,389 • 68,660 Amazons = 10 per PU</p></div>
+<div class="card"><h3>📂 <span>Ward 1:</span> FOLIO WARD — Open PU Folio</h3>
+<label>Phase</label><select id="phase"><option>Phase 1 — PHALGA + Obio/Akpor (2,099 folios LIVE)</option><option>Phase 2 — 6 More LGAs</option><option>Phase 3 — All 23 LGAs</option></select>
+<label>LGA</label><select id="lga" onchange="setPU()"><option value="PHALGA">Port Harcourt (PHALGA) — 958 PUs</option><option value="OBIO">Obio/Akpor — 1,141 PUs</option><option value="EMOHUA">Emohua — 321 PUs</option></select>
+<label>Ward</label><select id="ward"><option>Ward 5 - Tobin Hall</option><option>Ward 1</option><option>Ward 2</option><option>Ward 3</option><option>Ward 4</option></select>
+<label>Polling Unit</label><select id="pu" onchange="makeFolio()"><option>Tobin Hall I — 33-05-01-001 — PHALGA Demo PU</option><option>Tobin Hall II — 33-05-01-002</option><option>Borokiri Primary School I</option></select>
+<div class="folio" id="folioBox">FOLIO: RIV-PH-005-TOBIN-HALL-I-330501001<br>citizensrev.ng/folio/RIV-PH-005-TOBIN-HALL-I-330501001</div>
+<p class="small">FOLIO OPEN — EMPTY • Change PU to generate new folio</p></div>
+<div class="card"><h3>👁️ <span>Ward 2:</span> TRIPLE EYE — Who Are You?</h3>
+<div class="row"><button onclick="setEye(this,'AGENT')">AGENT</button><button onclick="setEye(this,'OBSERVER')">OBSERVER</button><button class="gold" id="eyeBtn" onclick="setEye(this,'CITIZEN')">CITIZEN</button></div>
+<p id="eyeMsg">You are: <b>CITIZEN</b> — With Agent + Observer = irrefutable.</p>
+<input id="fullname" placeholder="Full Name"><label><input type="checkbox" style="width:auto"> I voted here / I witnessed this PU</label></div>
+<div class="card"><h3>🧾 <span>Ward 3:</span> ACCREDITATION WARD</h3>
+<input placeholder="Accreditation Number — e.g. INEC-PH-001"><input placeholder="Issued By — INEC"><button>Verify Accreditation</button></div>
+<div class="card"><h3>📸 <span>Ward 4:</span> EVIDENCE WARD — Photograph ORIGINAL EC8A</h3>
+<input type="file" accept="image/*"><button onclick="getGPS()">📍 Get GPS</button><p id="gps" class="small">GPS: Not captured yet — tap Get GPS at PU</p></div>
+<div class="card"><h3>⚖️ <span>Ward 5:</span> COMPARISON WARD — Your Numbers vs IReV</h3>
+<p><b>YOUR Numbers (from EC8A photo)</b></p><div class="row"><input id="cAPC" type="number" placeholder="APC" value="0"><input id="cPDP" type="number" placeholder="PDP" value="0"><input id="cLP" type="number" placeholder="LP" value="0"></div>
+<p><b>IReV Numbers (from IReV portal)</b></p><div class="row"><input id="iAPC" type="number" placeholder="APC" value="0"><input id="iPDP" type="number" placeholder="PDP" value="0"><input id="iLP" type="number" placeholder="LP" value="0"></div>
+<button class="gold" onclick="compare()">COMPARE →</button><div id="result" class="small" style="padding:10px">Press COMPARE to check MATCH or DIFFERENT</div></div>
+<div class="card"><h3>🔒 <span>Ward 6:</span> LOCKER WARD — Save Sealed Folio</h3>
+<button onclick="saveFolio()">Save To Folio → Locker</button><p id="locker" class="small">No folios filled yet. Your sealed folios will appear here.</p><button onclick="exportTxt()">Export All As Text</button></div>
+<footer>CitizensREV by HIA • Always photograph ORIGINAL signed EC8A<br>One PU. One Folio. One Truth.</footer>
+</div>
+<script>
+function setEye(b,v){document.getElementById('eyeMsg').innerHTML='You are: <b>'+v+'</b> — With Agent + Observer = irrefutable.'}
+function getGPS(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('gps').innerText='GPS: '+p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6)+' • '+new Date().toLocaleString()})}else{document.getElementById('gps').innerText='GPS not supported on this device'}}
+function setPU(){makeFolio()}
+function makeFolio(){var pu=document.getElementById('pu').value;var id='RIV-PH-005-'+pu.split(' — ')[0].toUpperCase().replace(/ /g,'-')+'-330501001';document.getElementById('folioBox').innerHTML='FOLIO: '+id+'<br>citizensrev.ng/folio/'+id}
+let filled=0;
+function compare(){var c=[+document.getElementById('cAPC').value,+document.getElementById('cPDP').value,+document.getElementById('cLP').value];var iv=[+document.getElementById('iAPC').value,+document.getElementById('iPDP').value,+document.getElementById('iLP').value];var same=JSON.stringify(c)===JSON.stringify(iv);document.getElementById('result').className=same?'match':'diff';document.getElementById('result').innerText=same?'✅ MATCH — Citizen = IReV':'🚨 DIFFERENT — Citizen ≠ IReV — EVIDENCE SEALED';}
+function saveFolio(){filled++;document.getElementById('filled').innerText=filled;document.getElementById('locker').innerHTML='✅ '+filled+' folio(s) filled: '+document.getElementById('folioBox').innerText+'<br>Saved: '+new Date().toLocaleString();alert('Folio saved! Dashboard now shows '+filled+' filled.')}
+function exportTxt(){alert('Export: '+filled+' folios — '+document.getElementById('folioBox').innerText)}
+</script></body></html>
