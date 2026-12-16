@@ -26,6 +26,13 @@ body{font-family:Arial,sans-serif;margin:0;background:#0A2356;color:#fff;text-al
 .mission div.irev{background:#0A2356!important;color:#fff!important;padding:14px;border-radius:12px;text-align:center;font-size:17px;line-height:1.5;margin:12px 0}
 .irev b{color:#F2C230}
 .footer{padding:16px;font-size:13px;opacity:.9;text-align:center}
+.checkbox{background:rgba(0,0,0,.25);border-radius:12px;padding:14px;margin:16px 0 0;text-align:center}
+.checkbox button{border:0;border-radius:10px;padding:13px 20px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn-found{background:#22c55e;color:#fff;margin:4px}
+.btn-notfound{background:#ef4444;color:#fff;margin:4px}
+.msg{border-radius:10px;padding:14px;margin:12px 0 0;text-align:center;font-size:14px;line-height:1.5}
+.msg-found{background:#14532d;color:#fff}
+.msg-notfound{background:#7f1d1d;color:#fff;text-align:left}
 </style>
 </head>
 <body>
@@ -34,10 +41,46 @@ body{font-family:Arial,sans-serif;margin:0;background:#0A2356;color:#fff;text-al
 <h1>CitizensREV NIGERIA</h1>
 <h2>Pilot: Rivers State</h2>
 <p><b>One PU. One Folio. One Truth.</b></p>
+<p style="font-size:13px;line-height:1.5;margin:10px 0 0;"><b>CitizensREV is a VOLUNTARY NATIONAL VOTERS EDUCATION, ENLIGHTENMENT AND AWARENESS Platform</b><br>Participation is free. Support is voluntary.</p>
 <div class="badge">🗳️ ONE STOP VOTESCOUNT SOLUTION CLINIC</div>
-<p>Your vote deserves proof.<br>Your PU deserves a Folio.</p><a href="https://inecnigeria.org" target="_blank" rel="noopener" style="display:block;background:#008000;color:#fff;text-align:center;padding:18px;font-size:20px;font-weight:bold;border-radius:12px;text-decoration:none;margin:16px 0 8px;">✅ CHECK YOUR VOTER STATUS ON INEC</a>
+<p>Your vote deserves proof.<br>Your PU deserves a Folio.</p>
+
+<a href="https://inecnigeria.org" target="_blank" rel="noopener" style="display:block;background:#008000;color:#fff;text-align:center;padding:18px;font-size:20px;font-weight:bold;border-radius:12px;text-decoration:none;margin:16px 0 8px;">✅ CHECK YOUR VOTER STATUS ON INEC</a>
 <p style="text-align:center;margin:6px 0 0;"><a href="https://inecnigeria.org" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-size:16px;font-weight:bold;">(Click Here)</a></p>
-<p style="font-size:13px;margin:0;">INEC removed 4,026,443 names. Confirm yours was not removed.<br>CitizensREV never asks for your VIN.</p>
+<p style="font-size:13px;margin:8px 0 0;">INEC removed 4,026,443 names. Confirm yours was not removed.<br>CitizensREV never asks for your VIN.<br>Check 3 things: Is your name FOUND? Is PU name + PU code correct? How many voters in your PU?</p>
+
+<!-- I CHECKED FLOW -->
+<div class="checkbox">
+<p style="margin:0;font-weight:bold;">Did you check on INEC?</p>
+<button onclick="showResultButtons()" style="background:#25D366;color:#fff;margin-top:10px;">✅ I CHECKED MY NAME</button>
+
+<div id="result-buttons" style="display:none;margin-top:12px;">
+<p style="margin:0 0 8px;font-weight:bold;">What did INEC show?</p>
+<button onclick="markFound()" class="btn-found">💚 FOUND</button>
+<button onclick="showNotFound()" class="btn-notfound">♥️ NOT FOUND</button>
+<p id="checked-count" style="font-weight:bold;margin:10px 0 0;font-size:13px;">✅ Checked: 0 on this phone | 💚 Found: 0 | ♥️ Not Found: 0</p>
+</div>
+
+<div id="found-msg" class="msg msg-found" style="display:none;">
+<b>💚 Good! Your name is there.</b><br><br>
+Now comment on Facebook:<br>
+<b>💚 FOUND + your PU code</b><br>
+Example: 💚 FOUND 32-07-02-001<br><br>
+No name. No VIN. No PVC photo REQUIRED.
+</div>
+
+<div id="notfound-msg" class="msg msg-notfound" style="display:none;">
+<b>♥️ DON'T PANIC. DO THESE 5 STEPS NOW:</b><br><br>
+<b>1. Recheck carefully</b><br>Check spelling. Try surname only. Try other name order. Make sure State / LGA / PU is correct.<br><br>
+<b>2. Check your PVC / VIN</b><br>Is your VIN correct? Did you register in a different PU or LGA? Check that PU first.<br><br>
+<b>3. Check if you transferred</b><br>If you moved or did transfer, your name may be in your OLD PU, not the new one.<br><br>
+<b>4. Go to INEC LGA Office</b><br>Go with your PVC / VIN + ID. Ask: "Why is my name not on the register?" Ask them to check manually and give you a written answer.<br><br>
+<b>5. Report it</b><br>Comment on Facebook: <b>♥️ NOT FOUND + your LGA + your PU code</b><br>Example: ♥️ NOT FOUND - Obio/Akpor - 32-07-02-001<br>
+No name. No VIN. No PVC photo REQUIRED.<br><br>
+<b>Your vote must count. Do not wait till election day.</b>
+</div>
+</div>
+
 </div>
 <div class="cards">
 <div class="card"><b>🗳️</b><span>6,866 PUs<br>Rivers</span></div>
@@ -50,7 +93,7 @@ body{font-family:Arial,sans-serif;margin:0;background:#0A2356;color:#fff;text-al
 <h3>What Is CitizensREV?</h3>
 <div class="mission">
 <div><b>⭐ One Stop VOTESCOUNT SOLUTION CLINIC</b><br>One place for every Nigerian to prove their PU result.</div>
-<div class="irev"><b>INEC has iREV.</b><br><b>Nigerians have CitizensREV.</b><br>All working towards a credible votes count.</div>
+<div class="irev"><b>INEC has iREV.</b><br><b>Nigeria Citizens have CitizensREV.</b><br>All working towards a credible votes count.</div>
 <div><b>🗳️ One Man, One Vote</b><br>Every valid vote must count. No vote left behind.</div>
 <div><b>✅ All Valid Votes Must Count</b><br>If you voted, your vote must be counted and seen.</div>
 <div><b>📊 All Valid AND Invalid Votes Must Be Captured & Accounted For</b><br>No missing numbers. Every ballot accounted for.</div>
@@ -64,6 +107,36 @@ body{font-family:Arial,sans-serif;margin:0;background:#0A2356;color:#fff;text-al
 </div>
 <p style="text-align:center"><b>Then SUBMIT via WhatsApp to HIA</b><br>+234 808 552 6104</p>
 </div>
-<div class="footer"><b>CitizensREV Nigeria</b> • VotesCount CLINIC<br>Powered by HIA — Hantz International Resultz Analyticz</div>
+<div class="footer"><b>CitizensREV Nigeria</b> • VotesCount CLINIC<br><b>CitizensREV is a VOLUNTARY NATIONAL VOTERS EDUCATION, ENLIGHTENMENT AND AWARENESS Platform</b><br>INEC has iREV • Nigeria Citizens have CitizensREV<br>Participation is free. Support is voluntary.<br>www.hantzviprides.net/CitizensREV-/<br>Powered by HIA — Hantz International Resultz Analyticz</div>
+
+<script>
+function showResultButtons(){
+  document.getElementById('result-buttons').style.display='block';
+  document.getElementById('found-msg').style.display='none';
+  document.getElementById('notfound-msg').style.display='none';
+}
+function updateCounts(){
+  let c = localStorage.getItem('citizensrev_checked') || '0';
+  let f = localStorage.getItem('citizensrev_found') || '0';
+  let nf = localStorage.getItem('citizensrev_notfound') || '0';
+  document.getElementById('checked-count').innerText = "✅ Checked: " + c + " on this phone | 💚 Found: " + f + " | ♥️ Not Found: " + nf;
+}
+function markFound(){
+  localStorage.setItem('citizensrev_checked', (parseInt(localStorage.getItem('citizensrev_checked')||'0')+1));
+  localStorage.setItem('citizensrev_found', (parseInt(localStorage.getItem('citizensrev_found')||'0')+1));
+  document.getElementById('found-msg').style.display='block';
+  document.getElementById('notfound-msg').style.display='none';
+  updateCounts();
+}
+function showNotFound(){
+  localStorage.setItem('citizensrev_checked', (parseInt(localStorage.getItem('citizensrev_checked')||'0')+1));
+  localStorage.setItem('citizensrev_notfound', (parseInt(localStorage.getItem('citizensrev_notfound')||'0')+1));
+  document.getElementById('notfound-msg').style.display='block';
+  document.getElementById('found-msg').style.display='none';
+  updateCounts();
+  document.getElementById('notfound-msg').scrollIntoView({behavior:'smooth'});
+}
+updateCounts();
+</script>
 </body>
 </html>
