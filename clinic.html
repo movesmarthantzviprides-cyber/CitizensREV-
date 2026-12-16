@@ -37,7 +37,7 @@ small{color:#555}
 
 <div class="card">
 <h2 style="margin:0">Submit Your Folio</h2>
-<p style="margin:6px 0;color:#555">No login. Fills WhatsApp for you. 1 minute.</p>
+<p style="margin:6px 0;color:#555">No login. Fills WhatsApp for you. 1 minute. No VIN needed.</p>
 
 <label>1. State</label>
 <select id="state"><option>Rivers State</option></select>
@@ -74,8 +74,6 @@ small{color:#555}
 
 <label>2. Name</label>
 <input id="name" placeholder="Full Name">
-<label>VIN</label>
-<input id="vin" placeholder="Your VIN e.g. 90F5...">
 
 <label>3. Status — Tap One</label>
 <div class="status">
@@ -106,9 +104,8 @@ function submitFolio(){
   let ward = document.getElementById('ward').value;
   let unit = document.getElementById('unit').value;
   let name = document.getElementById('name').value.trim();
-  let vin = document.getElementById('vin').value.trim();
-  if(!lga || !ward || !unit || !name || !vin || !chosenStatus){
-    alert("Please complete: LGA, Ward, Unit, Name, VIN and Status"); return;
+  if(!lga || !ward || !unit || !name || !chosenStatus){
+    alert("Please complete: LGA, Ward, Unit, Name and Status"); return;
   }
   let has1 = document.getElementById('f1').files.length ? "Yes ✅" : "No";
   let has2 = document.getElementById('f2').files.length ? "Yes ✅" : "No";
@@ -120,7 +117,6 @@ function submitFolio(){
     "Ward: " + ward + "\n" +
     "Unit: " + unit + "\n\n" +
     "Name: " + name + "\n" +
-    "VIN: " + vin + "\n" +
     "Status: " + chosenStatus + "\n\n" +
     "📸 Accreditation: " + has1 + "\n" +
     "📄 Result Sheet: " + has2 + "\n" +
