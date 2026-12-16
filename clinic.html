@@ -30,7 +30,7 @@ small{color:#555}
 <header>
 <img src="hia-logo.jpg" alt="HIA Logo">
 <h1>CitizensREV NIGERIA</h1>
-<p>Pilot: Rivers State</p>
+<p>Pilot: Rivers State • Now Open: All 36 States + FCT</p>
 <p><b>One PU. One Folio. One Truth.</b></p>
 <p style="font-size:13px;opacity:.9">Powered by HIA — Hantz International Resultz Analyticz</p>
 </header>
@@ -40,10 +40,27 @@ small{color:#555}
 <p style="margin:6px 0;color:#555">No login. Fills WhatsApp for you. 1 minute. No VIN needed.</p>
 
 <label>1. State</label>
-<select id="state"><option>Rivers State</option></select>
+<select id="state" onchange="onStateChange()">
+<option value="">Select State</option>
+<option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option>
+<option>Anambra</option><option>Bauchi</option><option>Bayelsa</option>
+<option>Benue</option><option>Borno</option><option>Cross River</option>
+<option>Delta</option><option>Ebonyi</option><option>Edo</option>
+<option>Ekiti</option><option>Enugu</option><option>Gombe</option>
+<option>Imo</option><option>Jigawa</option><option>Kaduna</option>
+<option>Kano</option><option>Katsina</option><option>Kebbi</option>
+<option>Kogi</option><option>Kwara</option><option>Lagos</option>
+<option>Nasarawa</option><option>Niger</option><option>Ogun</option>
+<option>Ondo</option><option>Osun</option><option>Oyo</option>
+<option>Plateau</option><option selected>Rivers</option><option>Sokoto</option>
+<option>Taraba</option><option>Yobe</option><option>Zamfara</option>
+<option>FCT - Abuja</option>
+</select>
 
+<!-- RIVERS VERSION - stays exactly as before -->
+<div id="rivers-box">
 <label>LGA</label>
-<select id="lga">
+<select id="lga-select">
 <option value="">Select LGA</option>
 <option>Abua/Odual</option><option>Ahoada East</option><option>Ahoada West</option>
 <option>Akuku-Toru</option><option>Andoni</option><option>Asari-Toru</option>
@@ -56,7 +73,7 @@ small{color:#555}
 </select>
 
 <label>Ward</label>
-<select id="ward">
+<select id="ward-select">
 <option value="">Select Ward</option>
 <option>Ward 1</option><option>Ward 2</option><option>Ward 3</option>
 <option>Ward 4</option><option>Ward 5</option><option>Ward 6</option>
@@ -65,6 +82,16 @@ small{color:#555}
 <option>Ward 13</option><option>Ward 14</option><option>Ward 15</option>
 <option>Ward 16</option><option>Ward 17</option>
 </select>
+</div>
+
+<!-- OTHER STATES VERSION - type-in only -->
+<div id="other-box" style="display:none">
+<label>LGA</label>
+<input id="lga-text" placeholder="Type your LGA">
+
+<label>Ward</label>
+<input id="ward-text" placeholder="Type your Ward">
+</div>
 
 <label>Unit</label>
 <input id="unit" placeholder="Type your Polling Unit">
@@ -88,7 +115,7 @@ small{color:#555}
 <p class="center"><small>After you tap, WhatsApp will open to +234 808 552 6104. Attach your 3 files there and press Send.</small></p>
 </div>
 
-<div class="footer"><b>CitizensREV Nigeria</b> • Pilot: Rivers State<br>HIA — Hantz International Resultz Analyticz</div>
+<div class="footer"><b>CitizensREV Nigeria</b> • Pilot: Rivers State • All 36 States + FCT<br>HIA — Hantz International Resultz Analyticz</div>
 
 <script>
 let chosenStatus = "";
@@ -96,20 +123,34 @@ function sel(b){
   document.querySelectorAll('.status button').forEach(x=>x.classList.remove('active'));
   b.classList.add('active'); chosenStatus = b.innerText;
 }
+function onStateChange(){
+  let state = document.getElementById('state').value;
+  let isRivers = (state === "Rivers");
+  document.getElementById('rivers-box').style.display = isRivers ? "block" : "none";
+  document.getElementById('other-box').style.display = isRivers ? "none" : "block";
+}
 function submitFolio(){
-  let lga = document.getElementById('lga').value;
-  let ward = document.getElementById('ward').value;
-  let unit = document.getElementById('unit').value;
+  let state = document.getElementById('state').value;
+  let isRivers = (state === "Rivers");
+  let lga, ward;
+  if(isRivers){
+    lga = document.getElementById('lga-select').value;
+    ward = document.getElementById('ward-select').value;
+  } else {
+    lga = document.getElementById('lga-text').value.trim();
+    ward = document.getElementById('ward-text').value.trim();
+  }
+  let unit = document.getElementById('unit').value.trim();
   let name = document.getElementById('name').value.trim();
-  if(!lga || !ward || !unit || !name || !chosenStatus){
-    alert("Please complete: LGA, Ward, Unit, Name and Status"); return;
+  if(!state || !lga || !ward || !unit || !name || !chosenStatus){
+    alert("Please complete: State, LGA, Ward, Unit, Name and Status"); return;
   }
   let has1 = document.getElementById('f1').files.length ? "Yes ✅" : "No";
   let has2 = document.getElementById('f2').files.length ? "Yes ✅" : "No";
   let has3 = document.getElementById('f3').files.length ? "Yes ✅" : "No";
   let MY_NUMBER = "2348085526104";
   let msg = "🗳️ CITIZENSREV FOLIO\n\n" +
-    "State: Rivers State\n" +
+    "State: " + state + "\n" +
     "LGA: " + lga + "\n" +
     "Ward: " + ward + "\n" +
     "Unit: " + unit + "\n\n" +
